@@ -22,7 +22,8 @@ run/main_scene="res://src/main/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/low_processor_mode=true
 boot_splash/bg_color=Color(0.15294118, 0.15294118, 0.15294118, 1)
-boot_splash/show_image=false
+boot_splash/stretch_mode=0
+boot_splash/image="uid://b6pn6brp5y62v"
 config/icon="res://assets/logo/logo.svg"
 
 [autoload]
@@ -54,7 +55,7 @@ display_server/driver.linuxbsd="wayland"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg", "res://addons/use-context/plugin.cfg")
+enabled=PackedStringArray("res://addons/use-context/plugin.cfg")
 
 [filesystem]
 

@@ -74,7 +74,7 @@ if [ "$status" -eq 0 ]; then
 	nohup "$executable" >/dev/null 2>&1 &
 	rm -rf "$(dirname "$0")"
 else
-	printf '\nGodot Hub update failed. Press Enter to close.\n'
+	printf '\nUpdate failed. Press Enter to close.\n'
 	read -r _
 	rm -rf "$(dirname "$0")"
 fi
@@ -225,7 +225,7 @@ fi
 
 	func _new_update_dir() -> String:
 		var path := ProjectSettings.globalize_path(
-			(Config.UPDATES_PATH.ret() as String).path_join("godot-hub-update-%s" % uuid.v4().substr(0, 8))
+			(Config.UPDATES_PATH.ret() as String).path_join("dots-update-%s" % uuid.v4().substr(0, 8))
 		)
 		DirAccess.make_dir_recursive_absolute(path)
 		return path

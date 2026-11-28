@@ -288,6 +288,7 @@ func _fetch(index: TemplateArchive.Index, entry: TemplateArchive.Entry, out_path
 func _read(start: int, end: int, target_path := "") -> RangeSource.Result:
 	var result: RangeSource.Result
 	for _try: int in MAX_RETRIES + 1:
+		@warning_ignore("redundant_await")
 		result = await _source.async_read(start, end, target_path)
 		if (
 			result.error.is_empty()
@@ -307,6 +308,7 @@ func _download_archive(path: String, archive_size: int) -> String:
 	_temp_paths.append(path)
 	var error := ""
 	for _try: int in MAX_RETRIES + 1:
+		@warning_ignore("redundant_await")
 		var result := await _source.async_download(path)
 		error = result.error
 		if error.is_empty():

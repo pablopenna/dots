@@ -2,6 +2,7 @@ class_name GodotsReleases
 extends RefCounted
 ## Manages Godots Hub release information.
 
+@warning_ignore("shadowed_global_identifier")
 const VersionComparison = preload("res://src/services/version_comparison.gd")
 const UpdatePlatform = preload("res://src/services/update_platform.gd")
 
@@ -30,7 +31,7 @@ class Default extends I:
 		var json := await _src.async_all()
 
 		_data.clear()
-		var latest: Release
+		var latest: Release = null
 		for el: Dictionary in json:
 			var release := Release.new(el)
 			_data.append(release)

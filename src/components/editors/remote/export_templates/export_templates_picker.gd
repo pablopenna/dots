@@ -344,12 +344,14 @@ func _load_index() -> void:
 	var error := size.error
 	if error.is_empty():
 		var tail := TemplateArchive.tail_range(size.total_size)
+		@warning_ignore("redundant_await")
 		var read := await source.async_read(tail[0], tail[1])
 		error = read.error
 		if error.is_empty():
 			index = TemplateArchive.parse_index(read.bytes, size.total_size)
 			var whole := TemplateArchive.directory_range(index)
 			if not whole.is_empty():
+				@warning_ignore("redundant_await")
 				read = await source.async_read(whole[0], whole[1])
 				error = read.error
 				if error.is_empty():

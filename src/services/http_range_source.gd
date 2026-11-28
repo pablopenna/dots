@@ -25,6 +25,7 @@ const DOWNLOAD_CHUNK_SIZE := 1 << 20
 ## [constant DOWNLOAD_CHUNK_SIZE].
 const WHOLE_DOWNLOAD_CHUNK_SIZE := 8 << 20
 ## HttpUrlPrep constant.
+@warning_ignore("shadowed_global_identifier")
 const HttpUrlPrep = preload("res://src/services/http_url_prep.gd")
 
 ## Seconds a read may go without data before it fails.

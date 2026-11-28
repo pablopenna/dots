@@ -178,8 +178,8 @@ func _ready() -> void:
 	sidebar_top_margin.add_theme_constant_override("margin_bottom", roundi(10.0 * ed))
 
 	var sidebar_title := %SidebarTitle as Label
-	sidebar_title.text = tr("Godot Hub")
-	sidebar_title.tooltip_text = tr("Godot Hub")
+	sidebar_title.text = tr("Dots")
+	sidebar_title.tooltip_text = tr("Dots Version Manager")
 	sidebar_title.add_theme_font_override("font", get_theme_font("bold", "EditorFonts"))
 	sidebar_title.add_theme_font_size_override(
 		"font_size", roundi(SIDEBAR_TITLE_FONT_SIZE * ed)

@@ -238,7 +238,7 @@ func _ready() -> void:
 	right_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	
 	
-	(%RestartInfoLabel as Label).text = tr("Godot Hub must be restarted for changes to take effect.")
+	(%RestartInfoLabel as Label).text = tr("This program must be restarted for changes to take effect.")
 	(%RestartButton as Button).pressed.connect(func() -> void:
 		Config.save()
 		get_tree().quit()
@@ -787,7 +787,7 @@ class ThemePresetOptionButton extends SettingOptionButton:
 			),
 			CompInit.PRESSED(func(_c: Control) -> void:
 				OS.shell_open(
-					"https://github.com/ismailivanov/godot-hub/blob/main/.github/assets/THEMING.md"
+					"https://github.com/pablopenna/dots/blob/main/.github/assets/THEMING.md"
 				)\
 			)
 		]).add_to(target)

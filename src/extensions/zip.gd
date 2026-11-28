@@ -11,7 +11,7 @@ static func unzip(zip_path: String, target_dir: String) -> Error:
 	var source := ProjectSettings.globalize_path(zip_path)
 	var target := ProjectSettings.globalize_path(target_dir)
 	var output: Array = []
-	var exit_code := FAILED
+	var exit_code: int = FAILED
 	if OS.has_feature("windows"):
 		var command := "Expand-Archive -LiteralPath %s -DestinationPath %s -Force" % [
 			_ps_quote(source),

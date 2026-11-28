@@ -44,6 +44,5 @@ func _is_cli_mode(args: PackedStringArray) -> bool:
 
 	return grammar.supports_verb("", first) or grammar.supports_namespace(first)
 
-
 func _exit() -> void:
 	get_tree().quit()

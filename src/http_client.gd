@@ -1,6 +1,7 @@
 extends Node
 
 
+@warning_ignore("shadowed_global_identifier")
 const HttpUrlPrep = preload("res://src/services/http_url_prep.gd")
 
 ## Default request timeout in seconds. Without it a black-holed route (e.g.

@@ -459,6 +459,7 @@ class ExternalProjectInfo extends RefCounted:
 		var file_length := uid_cache_file.get_length()
 		var entry_count := uid_cache_file.get_32()
 		# Each entry needs at least 12 bytes for its id and path length.
+		@warning_ignore("integer_division")
 		if entry_count <= 0 or entry_count >= file_length / UID_CACHE_ENTRY_HEADER_SIZE + 1:
 			return ""
 		for _entry in entry_count:

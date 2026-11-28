@@ -6,6 +6,7 @@ extends PanelContainer
 ## Uuid constant.
 const uuid = preload("res://addons/uuid.gd")
 ## HttpUrlPrep constant.
+@warning_ignore("shadowed_global_identifier")
 const HttpUrlPrep = preload("res://src/services/http_url_prep.gd")
 
 ## Emitted when downloaded.

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cb6u1mub27xo" path="res://src/components/asset_download/asset_download.tscn" id="2_gfvot"]
 [ext_resource type="Script" uid="uid://cuv8eddu5qd6g" path="res://src/main/gui/auto_updates.gd" id="3_xje7q"]
 [ext_resource type="PackedScene" uid="uid://csgrsfoydw3m4" path="res://src/components/title_bar/title_bar.tscn" id="4_gf6dh"]
-[ext_resource type="Texture2D" uid="uid://dfpu3d8pq4iwj" path="res://assets/logo/logo_64.webp" id="5_1dsd8"]
+[ext_resource type="Texture2D" uid="uid://cuyw38irw6mnm" path="res://assets/logo/logo_64.webp" id="5_1dsd8"]
 [ext_resource type="PackedScene" uid="uid://qxd7fbvfbjs5" path="res://src/components/projects/projects.tscn" id="5_dexs5"]
 [ext_resource type="PackedScene" uid="uid://bpi7ggvfe5uhq" path="res://src/components/editors/local/local_editors.tscn" id="6_tm278"]
 [ext_resource type="PackedScene" uid="uid://dxnoecc3ruw3t" path="res://src/components/editors/remote/remote_editors.tscn" id="7_m50ss"]
@@ -61,7 +61,7 @@ grow_vertical = 2
 [node name="TitleBar" parent="GuiBase/MainVBox" unique_id=292129083 instance=ExtResource("4_gf6dh")]
 layout_mode = 2
 
-[node name="ContentStack" type="MarginContainer" parent="GuiBase/MainVBox"]
+[node name="ContentStack" type="MarginContainer" parent="GuiBase/MainVBox" unique_id=1043458308]
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -69,13 +69,13 @@ size_flags_vertical = 3
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="SidebarSlot" type="Control" parent="GuiBase/MainVBox/ContentStack/ContentHBox"]
+[node name="SidebarSlot" type="Control" parent="GuiBase/MainVBox/ContentStack/ContentHBox" unique_id=1576418354]
 unique_name_in_owner = true
-clip_contents = true
 custom_minimum_size = Vector2(276, 0)
+clip_contents = true
 layout_mode = 2
 
-[node name="SidebarSurface" type="Panel" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot"]
+[node name="SidebarSurface" type="Panel" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot" unique_id=299276348]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -85,7 +85,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SidebarClip" type="Control" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot"]
+[node name="SidebarClip" type="Control" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot" unique_id=1323944339]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
@@ -99,6 +99,7 @@ mouse_filter = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(276, 0)
 layout_mode = 1
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -185,10 +186,11 @@ visible = false
 layout_mode = 2
 script = ExtResource("11_qd3hf")
 
-[node name="SidebarHandleRail" type="Panel" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot"]
+[node name="SidebarHandleRail" type="Panel" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot" unique_id=1027746186]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 1
+anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -197,7 +199,7 @@ grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="HandleCenter" type="CenterContainer" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot/SidebarHandleRail"]
+[node name="HandleCenter" type="CenterContainer" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot/SidebarHandleRail" unique_id=2105550369]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -206,11 +208,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SidebarToggleButton" type="Button" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot/SidebarHandleRail/HandleCenter"]
+[node name="SidebarToggleButton" type="Button" parent="GuiBase/MainVBox/ContentStack/ContentHBox/SidebarSlot/SidebarHandleRail/HandleCenter" unique_id=1021564254]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 42)
 layout_mode = 2
-focus_mode = 2
 flat = true
 
 [node name="ContentArea" type="VBoxContainer" parent="GuiBase/MainVBox/ContentStack/ContentHBox" unique_id=2033208643]
@@ -254,7 +255,6 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="InstallEditorModal" parent="GuiBase/MainVBox/ContentStack" unique_id=1809014362 instance=ExtResource("7_m50ss")]
-visible = false
 layout_mode = 2
 
 [node name="ManageTags" parent="." unique_id=1265101959 instance=ExtResource("12_6d5cn")]

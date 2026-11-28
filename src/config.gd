@@ -1,12 +1,9 @@
 extends Node
 ## Global configuration settings and constants for the application.
 
-
 ## Emitted when configuration is saved.
 signal saved
 
-## VERSION constant.
-const VERSION = "v1.3.2"
 ## APP CONFIG PATH constant.
 const APP_CONFIG_PATH = "user://godots.cfg"
 ## EDITORS CONFIG PATH constant.
@@ -21,17 +18,19 @@ const DEFAULT_DOWNLOADS_PATH = "user://downloads"
 const DEFAULT_UPDATES_PATH = "user://updates"
 ## DEFAULT CACHE DIR PATH constant.
 const DEFAULT_CACHE_DIR_PATH = "user://cache"
-const LEGACY_USER_DIR_NAMES: Array[String] = ["Godot Hub", "Godots"]
+const LEGACY_USER_DIR_NAMES: Array[String] = ["Dots", "Godot Hub", "Godots"]
 const LEGACY_MIGRATION_MARKER := ".legacy-user-data-migrated"
 ## RELEASES URL constant.
-const RELEASES_URL = "https://github.com/ismailivanov/godot-hub/releases"
+const RELEASES_URL = "https://github.com/pablopenna/dots/releases"
 ## RELEASES LATEST API ENDPOINT constant.
-const RELEASES_LATEST_API_ENDPOINT = "https://api.github.com/repos/ismailivanov/godot-hub/releases/latest"
+const RELEASES_LATEST_API_ENDPOINT = "https://api.github.com/repos/pablopenna/dots/releases/latest"
 ## RELEASES API ENDPOINT constant.
-const RELEASES_API_ENDPOINT = "https://api.github.com/repos/ismailivanov/godot-hub/releases"
+const RELEASES_API_ENDPOINT = "https://api.github.com/repos/pablopenna/dots/releases"
 ## Configuration section name.
 const _EDITOR_PROXY_SECTION_NAME = "theme"
 
+var VERSION: String:
+	get(): return ProjectSettings.get_setting("application/config/version")
 var auto_edscale := 1.
 var edscale := 1.
 var EDSCALE: float:
