@@ -1,7 +1,7 @@
 extends Node
 
 
-const VERSIONS := "/home/user/.local/share/godot/app_userdata/GodotHub/versions"
+const VERSIONS := "/home/user/.local/share/godot/app_userdata/Dots/versions"
 const DEV_PATH := VERSIONS + "/Godot_v4_8-dev6_linux_x86_64/Godot_v4.8-dev6_linux.x86_64"
 const MONO_PATH := (
 	VERSIONS + "/Godot_v4_8-dev6_mono_linux_x86_64-e7b5af12"
@@ -74,7 +74,7 @@ func _test_repaired_guessed_name() -> void:
 	)
 	_check_equal(
 		LocalEditors.repaired_guessed_name(
-			"C:/Users/user/AppData/Roaming/Godot/app_userdata/GodotHub/versions"
+			"C:/Users/user/AppData/Roaming/Godot/app_userdata/Dots/versions"
 			+ "/Godot_v4.5-stable_mono_win64/Godot_v4.5-stable_mono_win64"
 			+ "/Godot_v4.5-stable_mono_win64.exe",
 			"C:/Users/user/Downloads/Godot_v4",

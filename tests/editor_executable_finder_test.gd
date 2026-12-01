@@ -5,7 +5,7 @@ extends Node
 
 
 ## Where the listed archives are extracted.
-const ROOT := "/home/user/.local/share/godot/app_userdata/GodotHub/versions/build"
+const ROOT := "/home/user/.local/share/godot/app_userdata/Dots/versions/build"
 
 var _failures := 0
 

@@ -5,12 +5,12 @@ set -eu
 # APPIMAGE_RUNTIME optionally points to the type2 runtime for that architecture;
 # without it, appimagetool fetches the runtime itself.
 # APPIMAGE_UPDATE_INFO overrides the update information embedded in the AppImage; an empty
-# value embeds none. By default it points to GodotHub-<arch>.AppImage.zsync in the latest
+# value embeds none. By default it points to Dots-<arch>.AppImage.zsync in the latest
 # GitHub release, and <output>.zsync is written next to the AppImage for that release.
 if [ "$#" -ne 2 ]; then
 	echo "Usage: APPIMAGETOOL=/path/to/appimagetool [APPIMAGE_ARCH=x86_64|aarch64]" \
 		"[APPIMAGE_RUNTIME=/path/to/runtime] [APPIMAGE_UPDATE_INFO=...]" \
-		"$0 <GodotHub binary> <output.AppImage>" >&2
+		"$0 <Dots binary> <output.AppImage>" >&2
 	exit 2
 fi
 
@@ -24,8 +24,8 @@ case "$arch" in
 esac
 
 # The AppStream component ID; the desktop file and the AppStream metadata are named after it.
-app_id=io.github.ismailivanov.GodotHub
-update_info=${APPIMAGE_UPDATE_INFO-"gh-releases-zsync|ismailivanov|godot-hub|latest|GodotHub-$arch.AppImage.zsync"}
+app_id=io.github.pablopenna.Dots
+update_info=${APPIMAGE_UPDATE_INFO-"gh-releases-zsync|pablopenna|dots|latest|Dots-$arch.AppImage.zsync"}
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 project_dir=$(CDPATH= cd -- "$script_dir/../.." && pwd)
@@ -41,7 +41,7 @@ if [ -n "$runtime" ]; then
 	runtime=$(realpath "$runtime")
 fi
 work_dir=$(mktemp -d)
-app_dir="$work_dir/GodotHub.AppDir"
+app_dir="$work_dir/Dots.AppDir"
 trap 'rm -rf "$work_dir"' EXIT
 
 app_version=$(sed -n 's/^config\/version="\([^"]*\)"$/\1/p' "$project_dir/project.godot")
@@ -63,17 +63,17 @@ install_template() {
 	sed -i -e "s/@APP_VERSION@/$app_version/g" -e "s/@RELEASE_DATE@/$release_date/g" "$2"
 }
 
-install -Dm755 "$binary" "$app_dir/usr/bin/GodotHub"
+install -Dm755 "$binary" "$app_dir/usr/bin/Dots"
 install_template "$script_dir/$app_id.desktop" \
 	"$app_dir/usr/share/applications/$app_id.desktop"
 install_template "$script_dir/$app_id.appdata.xml" \
 	"$app_dir/usr/share/metainfo/$app_id.appdata.xml"
 install -Dm644 "$project_dir/assets/logo/logo.svg" \
-	"$app_dir/usr/share/icons/hicolor/scalable/apps/godothub.svg"
-ln -s usr/bin/GodotHub "$app_dir/AppRun"
+	"$app_dir/usr/share/icons/hicolor/scalable/apps/dots.svg"
+ln -s usr/bin/Dots "$app_dir/AppRun"
 ln -s "usr/share/applications/$app_id.desktop" "$app_dir/$app_id.desktop"
-ln -s usr/share/icons/hicolor/scalable/apps/godothub.svg "$app_dir/godothub.svg"
-ln -s godothub.svg "$app_dir/.DirIcon"
+ln -s usr/share/icons/hicolor/scalable/apps/dots.svg "$app_dir/dots.svg"
+ln -s dots.svg "$app_dir/.DirIcon"
 
 # appimagetool's own AppStream check looks the screenshots up online, so it fails without
 # network access or before new screenshots are pushed. Check the metadata offline instead.

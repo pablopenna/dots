@@ -1,7 +1,7 @@
 extends Node
 
 
-const VERSIONS := "/home/user/.local/share/godot/app_userdata/GodotHub/versions"
+const VERSIONS := "/home/user/.local/share/godot/app_userdata/Dots/versions"
 
 var _failures := 0
 var _root := ""

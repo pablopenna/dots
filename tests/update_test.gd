@@ -19,22 +19,22 @@ func _init() -> void:
 func _test_update_asset_selection() -> void:
 	var x86_64 := UpdatePlatform.ARCH_X86_64
 	var arm64 := UpdatePlatform.ARCH_ARM64
-	assert(UpdatePlatform.asset_candidates("Linux", true, x86_64) == ["GodotHub-x86_64.AppImage"])
-	assert("GodotHub-Linux.zip" in UpdatePlatform.asset_candidates("Linux", false, x86_64))
-	assert("GodotHub-Windows.zip" in UpdatePlatform.asset_candidates("Windows", false, x86_64))
-	assert("GodotHub-macOS.zip" in UpdatePlatform.asset_candidates("macOS"))
-	assert(UpdatePlatform.asset_candidates("Linux", true, arm64) == ["GodotHub-aarch64.AppImage"])
-	assert(UpdatePlatform.asset_candidates("Linux", false, arm64) == ["GodotHub-Linux-arm64.zip"])
+	assert(UpdatePlatform.asset_candidates("Linux", true, x86_64) == ["Dots-x86_64.AppImage"])
+	assert("Dots-Linux.zip" in UpdatePlatform.asset_candidates("Linux", false, x86_64))
+	assert("Dots-Windows.zip" in UpdatePlatform.asset_candidates("Windows", false, x86_64))
+	assert("Dots-macOS.zip" in UpdatePlatform.asset_candidates("macOS"))
+	assert(UpdatePlatform.asset_candidates("Linux", true, arm64) == ["Dots-aarch64.AppImage"])
+	assert(UpdatePlatform.asset_candidates("Linux", false, arm64) == ["Dots-Linux-arm64.zip"])
 	assert(
-		UpdatePlatform.asset_candidates("Windows", false, arm64) == ["GodotHub-Windows-arm64.zip"]
+		UpdatePlatform.asset_candidates("Windows", false, arm64) == ["Dots-Windows-arm64.zip"]
 	)
-	assert(UpdatePlatform.linux_executable_name(x86_64) == "GodotHub.x86_64")
-	assert(UpdatePlatform.linux_executable_name(arm64) == "GodotHub.arm64")
+	assert(UpdatePlatform.linux_executable_name(x86_64) == "Dots.x86_64")
+	assert(UpdatePlatform.linux_executable_name(arm64) == "Dots.arm64")
 
 
 func _test_appimage_detection() -> void:
 	var fake_appimage := ProjectSettings.globalize_path(
-		"user://GodotHub-test-%s.AppImage" % Time.get_ticks_msec()
+		"user://Dots-test-%s.AppImage" % Time.get_ticks_msec()
 	)
 	_write_file(fake_appimage, "test")
 	assert(UpdatePlatform.appimage_path(fake_appimage) == fake_appimage.simplify_path())
@@ -48,7 +48,7 @@ func _test_linux_file_replacement() -> void:
 	)
 	var update_dir := test_root.path_join("update")
 	DirAccess.make_dir_recursive_absolute(update_dir)
-	var current_exe := test_root.path_join("GodotHub.AppImage")
+	var current_exe := test_root.path_join("Dots.AppImage")
 	var downloaded_exe := test_root.path_join("downloaded.AppImage")
 	var script_path := update_dir.path_join("apply-update.sh")
 	var new_content := "#!/bin/sh\nexit 0\n# updated\n"

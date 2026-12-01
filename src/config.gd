@@ -298,7 +298,7 @@ func _enter_tree() -> void:
 	_random_project_names.set_suffixes(random_project_suffixes.ret() as Array)
 	_random_project_names.set_topics(random_project_topics.ret() as Array)
 
-	agent = "GodotHub/%s (%s) Godot/%s" % [
+	agent = "Dots/%s (%s) Godot/%s" % [
 		VERSION,
 		OS.get_name(),
 		Engine.get_version_info().string

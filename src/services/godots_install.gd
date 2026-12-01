@@ -1,6 +1,6 @@
 class_name GodotsInstall
 extends RefCounted
-## Installs Godot Hub updates and delegates AUR-managed installs to an AUR helper.
+## Installs Dots updates.
 
 const UpdatePlatform = preload("res://src/services/update_platform.gd")
 
@@ -8,13 +8,7 @@ class I:
 	func cleanup_previous_update() -> void:
 		pass
 
-	func is_system_managed() -> bool:
-		return false
-
 	func is_appimage() -> bool:
-		return false
-
-	func install_system_update() -> bool:
 		return false
 
 	func install(_abs_zip_path: String) -> Error:
@@ -23,7 +17,6 @@ class I:
 
 class Default extends I:
 	const uuid = preload("res://addons/uuid.gd")
-	const AUR_PACKAGE := "godot-hub-bin"
 
 	var _current_exe_path: String
 	var _appimage_path: String
@@ -41,64 +34,6 @@ class Default extends I:
 
 	func is_appimage() -> bool:
 		return not _appimage_path.is_empty()
-
-	func is_system_managed() -> bool:
-		if not OS.has_feature("linux"):
-			return false
-		var output: Array = []
-		return (
-			OS.execute("pacman", ["-Qo", _current_exe_path], output, true) == 0
-			and AUR_PACKAGE in "\n".join(output)
-		)
-
-	func install_system_update() -> bool:
-		var helper := _find_program(["yay", "paru", "pikaur", "trizen"])
-		var terminal := _find_program([
-			"xdg-terminal-exec", "konsole", "gnome-terminal", "xfce4-terminal",
-			"foot", "kitty", "alacritty", "xterm",
-		])
-		if helper.is_empty() or terminal.is_empty():
-			return false
-
-		var update_dir := _new_update_dir()
-		var script_path := update_dir.path_join("aur-update.sh")
-		if not _write_file(script_path, """#!/bin/sh
-helper="$1"
-pid="$2"
-executable="$3"
-"$helper" -S --needed godot-hub-bin
-status=$?
-if [ "$status" -eq 0 ]; then
-	kill -TERM "$pid" 2>/dev/null || true
-	while kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
-	nohup "$executable" >/dev/null 2>&1 &
-	rm -rf "$(dirname "$0")"
-else
-	printf '\nUpdate failed. Press Enter to close.\n'
-	read -r _
-	rm -rf "$(dirname "$0")"
-fi
-exit "$status"
-"""):
-			edir.remove_recursive(update_dir)
-			return false
-		OS.execute("chmod", ["+x", script_path])
-
-		var command: PackedStringArray = ["sh", script_path, helper, str(OS.get_process_id()), _current_exe_path]
-		var args := command
-		match terminal.get_file():
-			"gnome-terminal":
-				args = PackedStringArray(["--"] + Array(command))
-			"xfce4-terminal":
-				args = PackedStringArray(["-x"] + Array(command))
-			"xdg-terminal-exec":
-				pass
-			_:
-				args = PackedStringArray(["-e"] + Array(command))
-		if OS.create_process(terminal, args) > 0:
-			return true
-		edir.remove_recursive(update_dir)
-		return false
 
 	func install(abs_update_path: String) -> Error:
 		var update_dir := _new_update_dir()
@@ -127,7 +62,7 @@ exit "$status"
 		return ERR_UNAVAILABLE
 
 	func _install_windows(update_dir: String) -> Error:
-		var downloaded_exe := update_dir.path_join("GodotHub.exe")
+		var downloaded_exe := update_dir.path_join("Dots.exe")
 		if not FileAccess.file_exists(downloaded_exe):
 			return ERR_FILE_NOT_FOUND
 		var script_path := update_dir.path_join("apply-update.ps1")
@@ -164,12 +99,12 @@ try {
 		return OK
 
 	func _install_macos(update_dir: String) -> Error:
-		var nested_zip := update_dir.path_join("GodotHub.zip")
+		var nested_zip := update_dir.path_join("Dots.zip")
 		if FileAccess.file_exists(nested_zip):
 			var nested_error := zip.unzip(nested_zip, update_dir)
 			if nested_error != OK:
 				return nested_error
-		var downloaded_app := update_dir.path_join("GodotHub.app")
+		var downloaded_app := update_dir.path_join("Dots.app")
 		var current_app := _current_exe_path.get_base_dir().get_base_dir().get_base_dir()
 		if not current_app.ends_with(".app") or not DirAccess.dir_exists_absolute(downloaded_app):
 			return ERR_FILE_NOT_FOUND
@@ -237,14 +172,6 @@ fi
 		file.store_string(content)
 		file.close()
 		return true
-
-	func _find_program(names: Array[String]) -> String:
-		for name in names:
-			var output: Array = []
-			if OS.execute("which", [name], output, true) == 0 and not output.is_empty():
-				return str(output[0]).strip_edges()
-		return ""
-
 
 class Forbidden extends I:
 	var _node: Node

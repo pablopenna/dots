@@ -25,7 +25,7 @@ class Default extends I:
 		asset_download.icon.texture = preload("res://icon.png")
 		var file_name := url.get_file()
 		if file_name.is_empty():
-			file_name = "GodotHub-update"
+			file_name = "Dots-update"
 		asset_download.start(url, (Config.DOWNLOADS_PATH.ret() as String) + "/", file_name)
 		asset_download.downloaded.connect(func(abs_update_path: String) -> void:
 			callback.call(abs_update_path)

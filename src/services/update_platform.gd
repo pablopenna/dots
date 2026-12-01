@@ -1,12 +1,12 @@
 extends RefCounted
 ## Pure platform-specific helpers shared by release selection and update installation.
 
-## Values of [method Engine.get_architecture_name] that Godot Hub is released for.
+## Values of [method Engine.get_architecture_name] that Dots is released for.
 const ARCH_X86_64 := "x86_64"
 const ARCH_ARM64 := "arm64"
 ## Name of the AppImage copied into the update directory. The update script moves it over
 ## the running AppImage, so it does not need to carry the architecture.
-const STAGED_APPIMAGE_NAME := "GodotHub.AppImage"
+const STAGED_APPIMAGE_NAME := "Dots.AppImage"
 const LINUX_UPDATE_SCRIPT := """#!/bin/sh
 pid="$1"
 current_exe="$2"
@@ -54,26 +54,26 @@ static func asset_candidates(
 	platform: String, prefer_appimage := false, arch := Engine.get_architecture_name()
 ) -> Array[String]:
 	if platform == "macOS":
-		return ["GodotHub-macOS.zip", "MacOS.zip", "macOS.zip", "Mac.zip"]
+		return ["Dots-macOS.zip", "MacOS.zip", "macOS.zip", "Mac.zip"]
 	if arch == ARCH_X86_64:
 		if platform == "Windows":
-			return ["GodotHub-Windows.zip", "Windows.zip", "Windows.Desktop.zip"]
+			return ["Dots-Windows.zip", "Windows.zip", "Windows.Desktop.zip"]
 		if platform == "Linux":
 			if prefer_appimage:
-				return ["GodotHub-x86_64.AppImage"]
-			return ["GodotHub-Linux.zip", "Linux.zip", "LinuxX11.zip", "Linux.x86_64.zip"]
+				return ["Dots-x86_64.AppImage"]
+			return ["Dots-Linux.zip", "Linux.zip", "LinuxX11.zip", "Linux.x86_64.zip"]
 	elif arch == ARCH_ARM64:
 		if platform == "Windows":
-			return ["GodotHub-Windows-arm64.zip"]
+			return ["Dots-Windows-arm64.zip"]
 		if platform == "Linux":
 			if prefer_appimage:
-				return ["GodotHub-aarch64.AppImage"]
-			return ["GodotHub-Linux-arm64.zip"]
+				return ["Dots-aarch64.AppImage"]
+			return ["Dots-Linux-arm64.zip"]
 	return []
 
 
 ## Returns the name of the Linux executable inside the release zip for [param arch].
 static func linux_executable_name(arch := Engine.get_architecture_name()) -> String:
 	if arch == ARCH_ARM64:
-		return "GodotHub.arm64"
-	return "GodotHub.x86_64"
+		return "Dots.arm64"
+	return "Dots.x86_64"

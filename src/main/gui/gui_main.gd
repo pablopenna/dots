@@ -760,12 +760,6 @@ func _run_quick_update(
 	for release in releases.all():
 		if not release.is_ready_to_update:
 			continue
-		if installer.is_system_managed():
-			if not installer.install_system_update():
-				_show_update_message(tr("Could not start the AUR updater. Install yay or paru and a terminal emulator, then try again."))
-			_quick_update_running = false
-			_update_button.disabled = false
-			return
 		for asset in release.assets:
 			if asset.is_godots_bin_for_current_platform(installer.is_appimage()):
 				downloads.download(

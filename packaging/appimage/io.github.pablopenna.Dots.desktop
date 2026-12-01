@@ -1,12 +1,13 @@
 [Desktop Entry]
-Name=Godot Hub
+Name=Dots
 GenericName=Godot Version Manager
 Comment=Desktop app for managing Godot Engine versions and projects
-Exec=godot-hub
-Icon=godothub
+Exec=Dots
+Icon=dots
 Terminal=false
 PrefersNonDefaultGPU=true
 Type=Application
 Categories=Development;IDE;
-StartupWMClass=GodotHub
+StartupWMClass=Dots
 StartupNotify=true
+X-AppImage-Version=@APP_VERSION@

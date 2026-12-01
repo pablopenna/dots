@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- packaging/appimage/build.sh fills in the release version and date. -->
 <component type="desktop-application">
-  <id>io.github.ismailivanov.GodotHub</id>
+  <id>io.github.pablopenna.Dots</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
 
-  <name>Godot Hub</name>
+  <name>Dots</name>
   <summary>Manage Godot editors and projects</summary>
-  <developer id="io.github.ismailivanov">
-    <name>ismailivanov</name>
+  <developer id="io.github.pablopenna">
+    <name>pablopenna</name>
   </developer>
 
   <description>
     <p>
-      Godot Hub keeps your Godot Engine editors and projects together in one place. Install
+      Dots keeps your Godot Engine editors and projects together in one place. Install
       several editor versions side by side, open every project with the editor it needs, and
       follow Godot news without jumping between folders and browser tabs.
     </p>
@@ -28,35 +28,35 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">io.github.ismailivanov.GodotHub.desktop</launchable>
+  <launchable type="desktop-id">io.github.pablopenna.Dots.desktop</launchable>
   <provides>
-    <binary>GodotHub</binary>
+    <binary>Dots</binary>
   </provides>
 
-  <url type="homepage">https://github.com/ismailivanov/godot-hub</url>
-  <url type="bugtracker">https://github.com/ismailivanov/godot-hub/issues</url>
-  <url type="vcs-browser">https://github.com/ismailivanov/godot-hub</url>
+  <url type="homepage">https://github.com/pablopenna/dots</url>
+  <url type="bugtracker">https://github.com/pablopenna/dots/issues</url>
+  <url type="vcs-browser">https://github.com/pablopenna/dots</url>
   <url type="donation">https://buymeacoffee.com/carbon06</url>
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/ismailivanov/godot-hub/main/.github/assets/screenshot1.png</image>
+      <image>https://raw.githubusercontent.com/pablopenna/dots/main/.github/assets/screenshot1.png</image>
       <caption>Project library with each project's Godot editor and tags</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/ismailivanov/godot-hub/main/.github/assets/screenshot2.png</image>
+      <image>https://raw.githubusercontent.com/pablopenna/dots/main/.github/assets/screenshot2.png</image>
       <caption>Installed Godot editors on the Installs page</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/ismailivanov/godot-hub/main/.github/assets/screenshot4.png</image>
+      <image>https://raw.githubusercontent.com/pablopenna/dots/main/.github/assets/screenshot4.png</image>
       <caption>Official Godot releases in the Install Editor window</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/ismailivanov/godot-hub/main/.github/assets/screenshot5.png</image>
+      <image>https://raw.githubusercontent.com/pablopenna/dots/main/.github/assets/screenshot5.png</image>
       <caption>Choosing export templates while installing an editor</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/ismailivanov/godot-hub/main/.github/assets/screenshot3.png</image>
+      <image>https://raw.githubusercontent.com/pablopenna/dots/main/.github/assets/screenshot3.png</image>
       <caption>Official Godot news</caption>
     </screenshot>
   </screenshots>
@@ -65,7 +65,7 @@
 
   <releases>
     <release version="@APP_VERSION@" date="@RELEASE_DATE@">
-      <url type="details">https://github.com/ismailivanov/godot-hub/releases/tag/v@APP_VERSION@</url>
+      <url type="details">https://github.com/pablopenna/dots/releases/tag/v@APP_VERSION@</url>
     </release>
   </releases>
 </component>

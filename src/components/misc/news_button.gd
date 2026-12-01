@@ -1,6 +1,6 @@
 class_name NewsButton
 extends LinkButton
-## Button for opening the latest Godot Hub release page.
+## Button for opening the latest Dots release page.
 
 
 ## Seconds in one hour.

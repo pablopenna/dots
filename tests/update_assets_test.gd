@@ -1,6 +1,6 @@
 extends Node
 ## Offline tests of the release asset a Hub picks to update itself, for every platform and
-## CPU architecture Godot Hub is released for, and of the files it expects inside them.
+## CPU architecture Dots is released for, and of the files it expects inside them.
 
 
 const UpdatePlatform = preload("res://src/services/update_platform.gd")
@@ -8,37 +8,37 @@ const UpdatePlatform = preload("res://src/services/update_platform.gd")
 ## Every asset a current release publishes: the ARM builds and the AppImages' .zsync files
 ## included. A .zsync file is update data for AppImageUpdate and is never picked as an update.
 const RELEASE_ASSETS: Array[String] = [
-	"GodotHub-Linux.zip",
-	"GodotHub-Linux-arm64.zip",
-	"GodotHub-Windows.zip",
-	"GodotHub-Windows-arm64.zip",
-	"GodotHub-macOS.zip",
-	"GodotHub-x86_64.AppImage",
-	"GodotHub-aarch64.AppImage",
-	"GodotHub-x86_64.AppImage.zsync",
-	"GodotHub-aarch64.AppImage.zsync",
+	"Dots-Linux.zip",
+	"Dots-Linux-arm64.zip",
+	"Dots-Windows.zip",
+	"Dots-Windows-arm64.zip",
+	"Dots-macOS.zip",
+	"Dots-x86_64.AppImage",
+	"Dots-aarch64.AppImage",
+	"Dots-x86_64.AppImage.zsync",
+	"Dots-aarch64.AppImage.zsync",
 	"Linux.zip",
 	"Windows.zip",
 	"SHA512-SUMS.txt",
 ]
-## Every asset a release published before Godot Hub shipped ARM builds.
+## Every asset a release published before Dots shipped ARM builds.
 const X86_64_ONLY_RELEASE_ASSETS: Array[String] = [
-	"GodotHub-Linux.zip",
-	"GodotHub-Windows.zip",
-	"GodotHub-macOS.zip",
-	"GodotHub-x86_64.AppImage",
+	"Dots-Linux.zip",
+	"Dots-Windows.zip",
+	"Dots-macOS.zip",
+	"Dots-x86_64.AppImage",
 	"Linux.zip",
 	"Windows.zip",
 	"SHA512-SUMS.txt",
 ]
 ## Asset names, current and legacy, that hold builds for x86_64 CPUs only.
 const X86_64_ASSETS: Array[String] = [
-	"GodotHub-Linux.zip", "GodotHub-Windows.zip", "GodotHub-x86_64.AppImage",
+	"Dots-Linux.zip", "Dots-Windows.zip", "Dots-x86_64.AppImage",
 	"Linux.zip", "LinuxX11.zip", "Linux.x86_64.zip", "Windows.zip", "Windows.Desktop.zip",
 ]
 ## Asset names that hold builds for arm64 CPUs only.
 const ARM64_ASSETS: Array[String] = [
-	"GodotHub-Linux-arm64.zip", "GodotHub-Windows-arm64.zip", "GodotHub-aarch64.AppImage",
+	"Dots-Linux-arm64.zip", "Dots-Windows-arm64.zip", "Dots-aarch64.AppImage",
 ]
 
 var _failures := 0
@@ -63,26 +63,26 @@ func _ready() -> void:
 
 func _test_x86_64_candidates() -> void:
 	_check_candidates("Windows", "x86_64", false, [
-		"GodotHub-Windows.zip", "Windows.zip", "Windows.Desktop.zip",
+		"Dots-Windows.zip", "Windows.zip", "Windows.Desktop.zip",
 	])
 	_check_candidates("Windows", "x86_64", true, [
-		"GodotHub-Windows.zip", "Windows.zip", "Windows.Desktop.zip",
+		"Dots-Windows.zip", "Windows.zip", "Windows.Desktop.zip",
 	])
 	_check_candidates("Linux", "x86_64", false, [
-		"GodotHub-Linux.zip", "Linux.zip", "LinuxX11.zip", "Linux.x86_64.zip",
+		"Dots-Linux.zip", "Linux.zip", "LinuxX11.zip", "Linux.x86_64.zip",
 	])
-	_check_candidates("Linux", "x86_64", true, ["GodotHub-x86_64.AppImage"])
+	_check_candidates("Linux", "x86_64", true, ["Dots-x86_64.AppImage"])
 
 
 func _test_arm64_candidates() -> void:
-	_check_candidates("Windows", "arm64", false, ["GodotHub-Windows-arm64.zip"])
-	_check_candidates("Windows", "arm64", true, ["GodotHub-Windows-arm64.zip"])
-	_check_candidates("Linux", "arm64", false, ["GodotHub-Linux-arm64.zip"])
-	_check_candidates("Linux", "arm64", true, ["GodotHub-aarch64.AppImage"])
+	_check_candidates("Windows", "arm64", false, ["Dots-Windows-arm64.zip"])
+	_check_candidates("Windows", "arm64", true, ["Dots-Windows-arm64.zip"])
+	_check_candidates("Linux", "arm64", false, ["Dots-Linux-arm64.zip"])
+	_check_candidates("Linux", "arm64", true, ["Dots-aarch64.AppImage"])
 
 
 func _test_macos_candidates() -> void:
-	var universal: Array[String] = ["GodotHub-macOS.zip", "MacOS.zip", "macOS.zip", "Mac.zip"]
+	var universal: Array[String] = ["Dots-macOS.zip", "MacOS.zip", "macOS.zip", "Mac.zip"]
 	for arch: String in ["x86_64", "arm64"]:
 		_check_candidates("macOS", arch, false, universal)
 		_check_candidates("macOS", arch, true, universal)
@@ -140,14 +140,14 @@ func _test_default_architecture() -> void:
 
 func _test_release_picks() -> void:
 	var release := _release(RELEASE_ASSETS)
-	_check_picks(release, "Windows", "x86_64", false, ["GodotHub-Windows.zip", "Windows.zip"])
-	_check_picks(release, "Windows", "arm64", false, ["GodotHub-Windows-arm64.zip"])
-	_check_picks(release, "Linux", "x86_64", false, ["GodotHub-Linux.zip", "Linux.zip"])
-	_check_picks(release, "Linux", "x86_64", true, ["GodotHub-x86_64.AppImage"])
-	_check_picks(release, "Linux", "arm64", false, ["GodotHub-Linux-arm64.zip"])
-	_check_picks(release, "Linux", "arm64", true, ["GodotHub-aarch64.AppImage"])
+	_check_picks(release, "Windows", "x86_64", false, ["Dots-Windows.zip", "Windows.zip"])
+	_check_picks(release, "Windows", "arm64", false, ["Dots-Windows-arm64.zip"])
+	_check_picks(release, "Linux", "x86_64", false, ["Dots-Linux.zip", "Linux.zip"])
+	_check_picks(release, "Linux", "x86_64", true, ["Dots-x86_64.AppImage"])
+	_check_picks(release, "Linux", "arm64", false, ["Dots-Linux-arm64.zip"])
+	_check_picks(release, "Linux", "arm64", true, ["Dots-aarch64.AppImage"])
 	for arch: String in ["x86_64", "arm64"]:
-		_check_picks(release, "macOS", arch, false, ["GodotHub-macOS.zip"])
+		_check_picks(release, "macOS", arch, false, ["Dots-macOS.zip"])
 	_check(
 		not _release(["SHA512-SUMS.txt"]).assets[0].is_godots_bin_for_current_platform(),
 		"The checksum list is never an update",
@@ -159,18 +159,18 @@ func _test_release_without_arm_builds() -> void:
 	_check_picks(release, "Windows", "arm64", false, [])
 	_check_picks(release, "Linux", "arm64", false, [])
 	_check_picks(release, "Linux", "arm64", true, [])
-	_check_picks(release, "Linux", "x86_64", false, ["GodotHub-Linux.zip", "Linux.zip"])
-	_check_picks(release, "macOS", "arm64", false, ["GodotHub-macOS.zip"])
+	_check_picks(release, "Linux", "x86_64", false, ["Dots-Linux.zip", "Linux.zip"])
+	_check_picks(release, "macOS", "arm64", false, ["Dots-macOS.zip"])
 
 
 func _test_linux_executable_names() -> void:
 	_check(
-		UpdatePlatform.linux_executable_name("x86_64") == "GodotHub.x86_64",
-		"x86_64 Linux zips hold GodotHub.x86_64",
+		UpdatePlatform.linux_executable_name("x86_64") == "Dots.x86_64",
+		"x86_64 Linux zips hold Dots.x86_64",
 	)
 	_check(
-		UpdatePlatform.linux_executable_name("arm64") == "GodotHub.arm64",
-		"arm64 Linux zips hold GodotHub.arm64",
+		UpdatePlatform.linux_executable_name("arm64") == "Dots.arm64",
+		"arm64 Linux zips hold Dots.arm64",
 	)
 
 
@@ -213,7 +213,7 @@ func _release(asset_names: Array[String]) -> GodotsReleases.Release:
 			"browser_download_url": "https://example.invalid/%s" % asset_name,
 		})
 	return GodotsReleases.Release.new({
-		"name": "Godot Hub v1.3.0",
+		"name": "Dots v1.3.0",
 		"tag_name": "v1.3.0",
 		"draft": false,
 		"prerelease": false,

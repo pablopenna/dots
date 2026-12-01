@@ -24,7 +24,7 @@ jobs:
       - name: Prepare export directories
         run: mkdir -p builds/linux builds/linux-arm64 builds/windows builds/windows-arm64 builds/macos
 
-      - name: Export GodotHub
+      - name: Export Dots
         uses: firebelley/godot-export@v8.0.0
         with:
           godot_executable_download_url: https://github.com/godotengine/godot-builds/releases/download/${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE_TYPE }}/Godot_v${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE_TYPE }}_linux.x86_64.zip
@@ -45,11 +45,11 @@ jobs:
             printf -v "$1" '%s' "$found"
           }
 
-          find_export linux_binary builds/linux GodotHub.x86_64
-          find_export linux_arm64_binary builds/linux-arm64 GodotHub.arm64
-          find_export windows_binary builds/windows GodotHub.exe
-          find_export windows_arm64_binary builds/windows-arm64 GodotHub.exe
-          find_export macos_archive builds/macos GodotHub.zip
+          find_export linux_binary builds/linux Dots.x86_64
+          find_export linux_arm64_binary builds/linux-arm64 Dots.arm64
+          find_export windows_binary builds/windows Dots.exe
+          find_export windows_arm64_binary builds/windows-arm64 Dots.exe
+          find_export macos_archive builds/macos Dots.zip
 
           sh packaging/check-arch.sh "$linux_binary" x86_64
           sh packaging/check-arch.sh "$linux_arm64_binary" arm64
@@ -73,18 +73,18 @@ jobs:
           chmod +x "$RUNNER_TEMP/appimagetool" packaging/appimage/build.sh
 
           APPIMAGETOOL="$RUNNER_TEMP/appimagetool" packaging/appimage/build.sh \
-            "$LINUX_BINARY" builds/appimage/GodotHub-x86_64.AppImage
+            "$LINUX_BINARY" builds/appimage/Dots-x86_64.AppImage
           APPIMAGETOOL="$RUNNER_TEMP/appimagetool" APPIMAGE_ARCH=aarch64 \
             APPIMAGE_RUNTIME="$RUNNER_TEMP/runtime-aarch64" packaging/appimage/build.sh \
-            "$LINUX_ARM64_BINARY" builds/appimage/GodotHub-aarch64.AppImage
+            "$LINUX_ARM64_BINARY" builds/appimage/Dots-aarch64.AppImage
 
-          sh packaging/check-arch.sh builds/appimage/GodotHub-x86_64.AppImage x86_64
-          sh packaging/check-arch.sh builds/appimage/GodotHub-aarch64.AppImage arm64
+          sh packaging/check-arch.sh builds/appimage/Dots-x86_64.AppImage x86_64
+          sh packaging/check-arch.sh builds/appimage/Dots-aarch64.AppImage arm64
 
           # Each AppImage points AppImageUpdate to its .zsync file in the latest release.
           for arch in x86_64 aarch64; do
-            appimage="builds/appimage/GodotHub-$arch.AppImage"
-            if ! grep -aqx "Filename: GodotHub-$arch.AppImage" "$appimage.zsync"; then
+            appimage="builds/appimage/Dots-$arch.AppImage"
+            if ! grep -aqx "Filename: Dots-$arch.AppImage" "$appimage.zsync"; then
               echo "::error::$appimage.zsync is missing or does not describe $appimage"
               exit 1
             fi
@@ -94,34 +94,34 @@ jobs:
         run: |
           mkdir -p dist
           chmod +x "$LINUX_BINARY" "$LINUX_ARM64_BINARY"
-          # No GodotHub.console.exe here: the Windows presets set
+          # No Dots.console.exe here: the Windows presets set
           # debug/export_console_wrapper=1 ("Debug Only"), so a release export
           # deliberately produces the GUI exe alone. Shipping a console wrapper
           # would require changing the presets to value 2.
-          zip -9 -q -j dist/GodotHub-Linux.zip "$LINUX_BINARY"
-          zip -9 -q -j dist/GodotHub-Linux-arm64.zip "$LINUX_ARM64_BINARY"
-          zip -9 -q -j dist/GodotHub-Windows.zip "$WINDOWS_BINARY"
-          zip -9 -q -j dist/GodotHub-Windows-arm64.zip "$WINDOWS_ARM64_BINARY"
-          cp "$MACOS_ARCHIVE" dist/GodotHub-macOS.zip
-          cp builds/appimage/GodotHub-x86_64.AppImage dist/GodotHub-x86_64.AppImage
-          cp builds/appimage/GodotHub-aarch64.AppImage dist/GodotHub-aarch64.AppImage
-          cp builds/appimage/GodotHub-x86_64.AppImage.zsync dist/GodotHub-x86_64.AppImage.zsync
-          cp builds/appimage/GodotHub-aarch64.AppImage.zsync dist/GodotHub-aarch64.AppImage.zsync
+          zip -9 -q -j dist/Dots-Linux.zip "$LINUX_BINARY"
+          zip -9 -q -j dist/Dots-Linux-arm64.zip "$LINUX_ARM64_BINARY"
+          zip -9 -q -j dist/Dots-Windows.zip "$WINDOWS_BINARY"
+          zip -9 -q -j dist/Dots-Windows-arm64.zip "$WINDOWS_ARM64_BINARY"
+          cp "$MACOS_ARCHIVE" dist/Dots-macOS.zip
+          cp builds/appimage/Dots-x86_64.AppImage dist/Dots-x86_64.AppImage
+          cp builds/appimage/Dots-aarch64.AppImage dist/Dots-aarch64.AppImage
+          cp builds/appimage/Dots-x86_64.AppImage.zsync dist/Dots-x86_64.AppImage.zsync
+          cp builds/appimage/Dots-aarch64.AppImage.zsync dist/Dots-aarch64.AppImage.zsync
 
           # v1.1 clients only recognize these two legacy asset names.
-          cp dist/GodotHub-Linux.zip dist/Linux.zip
-          cp dist/GodotHub-Windows.zip dist/Windows.zip
+          cp dist/Dots-Linux.zip dist/Linux.zip
+          cp dist/Dots-Windows.zip dist/Windows.zip
 
           assets=(
-            GodotHub-Linux.zip
-            GodotHub-Linux-arm64.zip
-            GodotHub-Windows.zip
-            GodotHub-Windows-arm64.zip
-            GodotHub-macOS.zip
-            GodotHub-x86_64.AppImage
-            GodotHub-aarch64.AppImage
-            GodotHub-x86_64.AppImage.zsync
-            GodotHub-aarch64.AppImage.zsync
+            Dots-Linux.zip
+            Dots-Linux-arm64.zip
+            Dots-Windows.zip
+            Dots-Windows-arm64.zip
+            Dots-macOS.zip
+            Dots-x86_64.AppImage
+            Dots-aarch64.AppImage
+            Dots-x86_64.AppImage.zsync
+            Dots-aarch64.AppImage.zsync
           )
           for asset in "${assets[@]}" Linux.zip Windows.zip; do
             if [ ! -s "dist/$asset" ]; then
@@ -137,7 +137,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           # Branch names may contain "/", which artifact names can't.
-          name: GodotHub-${{ github.sha }}
+          name: Dots-${{ github.sha }}
           path: dist/*
           if-no-files-found: error
           retention-days: 5
@@ -147,7 +147,7 @@ jobs:
         uses: ncipollo/release-action@v1.18.0
         with:
           tag: ${{ github.ref_name }}
-          name: Godot Hub ${{ github.ref_name }}
+          name: Dots ${{ github.ref_name }}
           generateReleaseNotes: true
           makeLatest: true
           artifacts: dist/*
